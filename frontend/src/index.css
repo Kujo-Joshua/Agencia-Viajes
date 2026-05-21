@@ -1,0 +1,208 @@
+/* --- ESTILOS INSPIRADOS EN NOTION --- */
+
+/* Importar una fuente sans-serif limpia similar a la de Notion (Inter) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Paleta de Colores Notion */
+  --bg-pure-white: #ffffff;
+  --bg-notion-grey: #f7f6f3; /* Color de fondo gris muy claro */
+  --text-main: #37352f;      /* Negro casi negro */
+  --text-grey: #73726e;
+  --divider: #e9e9e7;
+  --border: rgba(55, 53, 47, 0.16);
+  --blue-notion: #2e7cc2;
+  --yellow-notion-muted: #fbf3db; /* Muted Yellow for Edit */
+  --red-notion-muted: #fee2e2;    /* Muted Red for Delete */
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  background-color: var(--bg-pure-white);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- BARRA DE NAVEGACIÓN --- */
+/* Cambiamos el azul oscuro por un estilo Notion transparente y sutil */
+nav {
+  display: flex;
+  align-items: center;
+  padding: 10px 30px;
+  background-color: var(--bg-pure-white);
+  border-bottom: 1px solid var(--divider);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin: 0;
+  margin-right: auto;
+}
+
+nav a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.1s ease;
+}
+
+nav a:hover {
+  background-color: var(--bg-notion-grey);
+}
+
+/* --- CONTENEDOR PRINCIPAL Y LAYOUT --- */
+.page-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 40px 30px;
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+/* Títulos principales */
+h1, h2, h3 {
+  font-weight: 700;
+  color: var(--text-main);
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+h2 { font-size: 1.7rem; }
+h3 { font-size: 1.3rem; }
+
+/* --- FORMULARIOS Y TARJETAS (ESTILO BLOCK-CALLOUT) --- */
+.form-card {
+  width: 320px;
+  flex-shrink: 0;
+  background-color: var(--bg-notion-grey);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: none; /* Notion raramente usa sombras pesadas */
+  border: 1px solid var(--divider);
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-grey);
+  margin-bottom: 4px;
+}
+
+/* Inputs minimalistas */
+input, select, textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid var(--divider);
+  border-radius: 4px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text-main);
+  background-color: var(--bg-pure-white);
+  transition: border-color 0.1s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--blue-notion);
+  box-shadow: 0 0 0 2px rgba(46, 124, 194, 0.1);
+}
+
+/* Botones estilo Notion */
+.btn-primary {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.1s;
+  background-color: var(--blue-notion);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #266aa6;
+}
+
+/* --- TABLAS (BASE DE DATOS MINIMALISTA) --- */
+.table-section {
+  flex-grow: 1;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th {
+  text-align: left;
+  padding: 12px 10px;
+  font-weight: 600;
+  color: var(--text-grey);
+  border-bottom: 1px solid var(--divider);
+}
+
+td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--divider);
+  vertical-align: middle;
+}
+
+tr:hover td {
+  background-color: var(--bg-notion-grey);
+}
+
+/* Botones de Acción Muted (Yellow/Red) en la tabla */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-action {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.05s;
+}
+
+.btn-action:active {
+  transform: scale(0.97);
+}
+
+.btn-edit {
+  background-color: var(--yellow-notion-muted);
+  color: #a17b01;
+}
+
+.btn-edit:hover {
+  background-color: #f7e6b7;
+}
+
+.btn-delete {
+  background-color: var(--red-notion-muted);
+  color: #b91c1c;
+}
+
+.btn-delete:hover {
+  background-color: #fecaca;
+}
